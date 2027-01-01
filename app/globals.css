@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  /* surfaces */
+  --color-canvas: #f6f3ee;
+  --color-section: #efebe5;
+  --color-surface: #f8f5f0;
+  --color-sand: #efe7dc;
+  --color-sand-deep: #e9dfd3;
+  --color-champagne: #f3e4cc;
+  --color-placeholder: #ddd4c9;
+
+  /* lines */
+  --color-line: #ded5ca;
+  --color-line-strong: #d4c8bc;
+  --color-line-hover: #8f7866;
+  --color-rule: #b8a99a;
+
+  /* text */
+  --color-ink: #1d1b19;
+  --color-ink-warm: #2f2924;
+  --color-ink-deep: #171411;
+  --color-ink-soft: #655b53;
+  --color-ink-muted: #6b625b;
+  --color-bronze: #5f4938;
+
+  /* accents */
+  --color-accent: #a97b43;
+  --color-accent-hover: #8f653b;
+  --color-accent-strong: #80624d;
+  --color-accent-text: #8a5f43;
+  --color-accent-soft: #d9c7af;
+  --color-accent-light: #d5af8e;
+  --color-hero-accent: #f0c99d;
+
+  /* third-party brands */
+  --color-brand-line: #06c755;
+  --color-brand-line-hover: #05b64d;
+  --color-brand-facebook: #0866ff;
+  --color-brand-facebook-hover: #0757d8;
+}
+
+/* next/font exposes --font-body / --font-root on <html>; resolve them at use-site */
+@theme inline {
+  --font-sans: var(--font-body), "Leelawadee UI", Tahoma, sans-serif;
+  --font-serif: var(--font-root), "Leelawadee UI", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-canvas);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* Scroll reveal, driven by ScrollReveal.tsx through data-reveal. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="hidden"] {
+    opacity: 0;
+  }
+
+  [data-reveal="shown"] {
+    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}

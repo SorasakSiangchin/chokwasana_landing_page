@@ -1,0 +1,90 @@
+/* Hero entrance on page load. Keyframes declare only `from`, and the
+   `backwards` fill leaves no transform behind once an animation ends. */
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    animation: settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s)
+      backwards;
+  }
+}
+
+.brand {
+  --delay: 0.1s;
+}
+
+.titleTop {
+  --delay: 0.2s;
+}
+
+.titleBottom {
+  --delay: 0.3s;
+}
+
+.titleGradient {
+  /* Room for Thai vowels and tone marks: background-clip only paints inside the box. */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+  color: var(--color-hero-accent);
+  /* drop-shadow, not text-shadow: a text-shadow would paint over the gradient. */
+  filter: drop-shadow(0 1px 2px rgb(23 20 17 / 0.55))
+    drop-shadow(0 2px 12px rgb(23 20 17 / 0.45));
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .titleGradient {
+    background-image: linear-gradient(
+      180deg,
+      #fffaf2 25%,
+      var(--color-hero-accent) 65%,
+      var(--color-hero-accent) 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.summary {
+  --delay: 0.5s;
+}
+
+.actions {
+  --delay: 0.6s;
+}
+
+/* Eased fade into the next section, which starts on the same champagne. Many stops
+   avoid visible banding; the 1px overhang avoids a hairline at the seam. */
+.seam {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 22%;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-champagne) 6%, transparent) 18%,
+    color-mix(in srgb, var(--color-champagne) 20%, transparent) 36%,
+    color-mix(in srgb, var(--color-champagne) 44%, transparent) 54%,
+    color-mix(in srgb, var(--color-champagne) 72%, transparent) 72%,
+    color-mix(in srgb, var(--color-champagne) 93%, transparent) 88%,
+    var(--color-champagne) calc(100% - 3px)
+  );
+}
+
+/* Scale only: the hero is the LCP image, so it must be visible at once. */
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
