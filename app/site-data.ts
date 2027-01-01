@@ -1,3 +1,5 @@
+import type { ShopAddress } from "./lib/seo";
+
 export type Category = "garden" | "pebbles" | "paving" | "feature";
 
 export const contact = {
@@ -13,9 +15,17 @@ export const contact = {
 /** Name of the shop's pin on Google Maps, also used as the search for directions. */
 const mapsName = "โชควาสนา หินจัดสวน กาญจนบุรี";
 
+const opens = "08:30";
+const closes = "17:30";
+
 export const shop = {
+  name: "โชควาสนา",
+  /** Copy exactly from Google Business Profile; enables the shop structured data. */
+  address: undefined as ShopAddress | undefined,
+  opens,
+  closes,
   mapsName,
-  hours: "เปิดทุกวัน 08:30–17:30 น.",
+  hours: `เปิดทุกวัน ${opens}–${closes} น.`,
   delivery: "จัดส่งทั่วประเทศ สอบถามค่าส่งก่อนสั่ง",
   directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsName)}`,
 };

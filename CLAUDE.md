@@ -1,4 +1,4 @@
-# Project: ร้านหินโชคชวาสนา (Ornamental & Garden Stone Landing Page)
+# Project: ร้านหินโชควาสนา (Ornamental & Garden Stone Landing Page)
 
 ## Tech Stack & Constraints
 - Framework: Next.js (App Router), TypeScript — pure setup, zero external UI/animation libraries.
@@ -15,7 +15,7 @@
   3. ขนาด/สีเบื้องต้น (Brief size or tone, no long paragraphs)
 
 ## Essential Landing Page Sections
-1. Hero: signature garden showcase photo + brief brand intro ("ร้านหินโชคชวาสนา") + primary CTA.
+1. Hero: signature garden showcase photo + brief brand intro ("ร้านหินโชควาสนา") + primary CTA.
 2. Category Filter / Quick Tabs: filter stones by garden use (เช่น หินโรยสวน, หินปูพื้น, หินก้อนใหญ่ตั้งโชว์).
 3. Stone Gallery Grid: 1–2 columns on mobile, fast visual browsing, tap to view stone close-up & usage fit.
 4. Trust & Delivery Info: brief bullets on sourcing/delivery area + store location/map link.

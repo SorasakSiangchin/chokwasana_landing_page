@@ -1,4 +1,5 @@
 import ContactSection from "./_components/landing/ContactSection";
+import FaqSection from "./_components/landing/FaqSection";
 import HeroSection from "./_components/landing/HeroSection";
 import InteractiveLandingSections from "./_components/landing/InteractiveLandingSections";
 import LocationSection from "./_components/landing/LocationSection";
@@ -13,6 +14,8 @@ export default function MinimalLanding() {
       {/* #region Google Maps */}
       <LocationSection />
       {/* #endregion */}
+
+      <FaqSection />
 
       <ContactSection />{/* มันคือ Footer */}
       <ScrollReveal />

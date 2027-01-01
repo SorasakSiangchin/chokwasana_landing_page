@@ -50,7 +50,7 @@ export default function HeroSection() {
             <p
               className={`${styles.rise} ${styles.summary} mt-3 text-sm leading-6 sm:text-base sm:leading-7`}
             >
-              หินประดับ · หินจัดสวน · ทุกชนิด
+              หินประดับ · หินจัดสวน ทุกชนิด · กาญจนบุรี
             </p>
           </div>
 

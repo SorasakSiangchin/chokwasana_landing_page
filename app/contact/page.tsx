@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { sharedOpenGraph, siteName } from "../lib/seo";
 import { contactMethods } from "../site-data";
 import {
   ArrowUpRight,
@@ -21,6 +23,22 @@ const contactIcons: Record<ContactIcon, LucideIcon> = {
 };
 
 type ContactIcon = (typeof contactMethods)[number]["icon"];
+
+const title = "ติดต่อร้าน สอบถามราคาหิน";
+const description =
+  "โทรหรือแชต LINE สอบถามราคาหินประดับและหินจัดสวน ร้านโชควาสนา กาญจนบุรี เปิดทุกวัน จัดส่งทั่วประเทศ";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: "/contact",
+    title: `${title} | ${siteName}`,
+    description,
+  },
+};
 
 export default function ContactPage() {
   return (

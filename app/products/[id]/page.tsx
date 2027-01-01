@@ -1,14 +1,23 @@
-import { Clock, MessageCircle, MoveLeft, Phone, Truck } from "lucide-react";
+import { Clock, MoveLeft, Truck } from "lucide-react";
 import type { Metadata } from "next";
 import { getImageProps } from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ContactButtons from "@/app/_components/ContactButtons";
+import JsonLd from "@/app/_components/JsonLd";
 import ProductCard from "@/app/_components/ProductCard";
 import { collectionSearch } from "@/app/lib/collection-params";
 import { relatedStones } from "@/app/lib/related-stones";
+import {
+  breadcrumbJsonLd,
+  productTitle,
+  sharedOpenGraph,
+  siteName,
+  siteUrl,
+} from "@/app/lib/seo";
 // Reads non-public env vars: keep this page a Server Component.
-import { contactMethods, shop } from "@/app/site-data";
-import { stones } from "@/src/data/stones";
+import { shop } from "@/app/site-data";
+import { categoryPages, stones } from "@/src/data/stones";
 import ProductGallery from "./ProductGallery";
 import ShareButton from "./ShareButton";
 import VideoShortcut from "./VideoShortcut";
@@ -30,49 +39,21 @@ export async function generateMetadata({
   const stone = findStone((await params).id);
   if (!stone) return {};
 
-  const title = `${stone.name} | โชควาสนา`;
-  const description = `${stone.category} · ${stone.description}`;
+  const title = productTitle(stone);
+  const description = `${stone.category} · ${stone.description} · ร้านโชควาสนา กาญจนบุรี`;
+  const url = `/products/${stone.id}`;
   return {
     title,
     description,
-    openGraph: { title, description, images: [stone.images[0]] },
+    alternates: { canonical: url },
+    openGraph: {
+      ...sharedOpenGraph,
+      url,
+      title: `${title} | ${siteName}`,
+      description,
+      images: siteUrl ? [stone.images[0]] : undefined,
+    },
   };
-}
-
-const ctaClassName =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong motion-reduce:transition-none";
-
-/** LINE first, then a call. Falls back to the contact page without LINE. */
-function ContactButtons({ compactCall = false }: { compactCall?: boolean }) {
-  const lineUrl = contactMethods.find(({ id }) => id === "line")?.href;
-  const telUrl = contactMethods.find(({ id }) => id === "phone-1")?.href;
-  const primary = `${ctaClassName} flex-1 bg-ink text-white hover:bg-accent-strong`;
-
-  return (
-    <>
-      {lineUrl ? (
-        <a href={lineUrl} target="_blank" rel="noopener noreferrer" className={primary}>
-          <MessageCircle aria-hidden="true" size={18} /> สอบถามราคาทาง LINE
-        </a>
-      ) : (
-        <Link href="/contact" className={primary}>
-          สอบถามสินค้านี้
-        </Link>
-      )}
-      {telUrl && (
-        <a
-          href={telUrl}
-          aria-label="โทรหาร้าน"
-          className={`${ctaClassName} shrink-0 border border-line-strong bg-surface text-ink hover:bg-sand ${
-            compactCall ? "w-12 px-0!" : ""
-          }`}
-        >
-          <Phone aria-hidden="true" size={18} />
-          {!compactCall && "โทรหาร้าน"}
-        </a>
-      )}
-    </>
-  );
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[id]">) {
@@ -87,9 +68,17 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
     detail: stone.description,
   }));
   const related = relatedStones(stones, stone.id, RELATED_COUNT);
+  const categoryPath = `/categories/${categoryPages[stone.category].slug}`;
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-1 sm:px-8 md:pb-20 lg:px-10 lg:pb-28">
+      <JsonLd
+        data={breadcrumbJsonLd(siteUrl, [
+          { name: "หน้าแรก", path: "/" },
+          { name: stone.category, path: categoryPath },
+          { name: stone.name, path: `/products/${stone.id}` },
+        ])}
+      />
       <div className="mb-1 flex items-center justify-between">
         <Link
           href={`/${collectionSearch(stone.category, 1)}#collection`}
@@ -104,9 +93,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
         <ProductGallery key={stone.id} items={items} />
 
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="text-xs font-semibold tracking-[0.12em] text-accent-text">
+          <Link
+            href={categoryPath}
+            className="inline-flex min-h-11 items-center text-xs font-semibold tracking-[0.12em] text-accent-text underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong"
+          >
             {stone.category}
-          </p>
+          </Link>
           <h1 className="mt-1 font-serif text-3xl leading-snug lg:text-4xl lg:leading-snug">
             {stone.name}
           </h1>

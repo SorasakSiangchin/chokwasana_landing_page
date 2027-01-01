@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { categoryPages, stoneCategories } from "@/src/data/stones";
 import { contact } from "../site-data";
 import SectionLink from "./SectionLink";
 
@@ -6,6 +7,21 @@ const Footer = () => {
   return (
     <footer id="site-footer" className="border-t border-line px-5 py-8 text-ink-muted sm:px-8 sm:py-10 lg:px-10">
       <div className="mx-auto max-w-7xl">
+        <nav aria-label="หมวดหมู่หิน" className="mb-8 border-b border-line pb-6">
+          <p className="text-xs font-semibold text-ink-warm">หมวดหมู่หิน</p>
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 text-xs sm:flex sm:flex-wrap sm:gap-x-6">
+            {stoneCategories.map((category) => (
+              <li key={category}>
+                <Link
+                  href={`/categories/${categoryPages[category].slug}`}
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-ink"
+                >
+                  {category}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="grid gap-8 sm:grid-cols-[1.3fr_0.8fr_1fr] sm:gap-6">
           <div>
             <Link

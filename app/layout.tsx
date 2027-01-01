@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./_components/Header";
 import Footer from "./_components/Footer";
 import SocialContactBubbles from "./_components/SocialContactBubbles";
+import { sharedOpenGraph, siteName, siteUrl } from "./lib/seo";
 import { contactMethods } from "./site-data";
 
 const notoSerifThai = Noto_Serif_Thai({
@@ -18,9 +19,15 @@ const notoSansThai = Noto_Sans_Thai({
   variable: "--font-body",
 });
 
+const title = "หินจัดสวน หินประดับ กาญจนบุรี | โชควาสนา";
+const description =
+  "ร้านโชควาสนา กาญจนบุรี จำหน่ายหินประดับและหินจัดสวน หินกาบ หินกรวด หินน้ำตก หินฟอร์ม โต๊ะหิน จัดส่งทั่วประเทศ";
+
 export const metadata: Metadata = {
-  title: "โชควาสนา | หินธรรมชาติคัดสรร",
-  description: "หินประดับ หินจัดสวน และหินปูพื้นที่คัดสรรให้เหมาะกับพื้นที่ของคุณ",
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  title: { default: title, template: `%s | ${siteName}` },
+  description,
+  openGraph: sharedOpenGraph,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

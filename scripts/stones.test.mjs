@@ -3,7 +3,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { stones } from "../src/data/stones.ts";
+import { categoryPages, stoneCategories, stones } from "../src/data/stones.ts";
 
 const publicDir = fileURLToPath(new URL("../public", import.meta.url));
 
@@ -51,4 +51,11 @@ test("ids are unique and URL safe", () => {
   const ids = stones.map((stone) => stone.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(ids.filter((id) => !/^[a-z0-9-]+$/.test(id)), []);
+});
+
+test("every category has one page with a unique URL safe slug", () => {
+  assert.deepEqual(Object.keys(categoryPages).sort(), [...stoneCategories].sort());
+  const slugs = Object.values(categoryPages).map((page) => page.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  assert.deepEqual(slugs.filter((slug) => !/^[a-z0-9-]+$/.test(slug)), []);
 });
