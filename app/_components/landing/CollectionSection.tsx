@@ -48,6 +48,8 @@ function CollectionFromUrl() {
   return <CollectionView search={useSearchParams()} />;
 }
 
+// ScrollReveal may mutate [data-reveal] before this Suspense boundary hydrates,
+// hence suppressHydrationWarning on those elements.
 function CollectionView({
   search,
 }: {
@@ -97,6 +99,7 @@ function CollectionView({
       <div className="mx-auto max-w-7xl px-5 pb-20 pt-12 text-ink sm:px-8 sm:pt-16 lg:px-10 lg:pb-28 lg:pt-20">
         <div
           data-reveal=""
+          suppressHydrationWarning
           className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
         >
           <h2 className="font-serif text-[2.75rem] leading-[1.3] sm:text-6xl sm:leading-[1.3] lg:text-7xl lg:leading-[1.3]">
@@ -111,6 +114,7 @@ function CollectionView({
         <div
           ref={tabsRef}
           data-reveal=""
+          suppressHydrationWarning
           className="relative -mx-5 mt-8 flex gap-6 overflow-x-auto border-b border-bronze/20 pl-5 pr-12 [mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)] [scrollbar-width:none] motion-safe:scroll-smooth sm:mx-0 sm:mt-12 sm:flex-wrap sm:gap-x-8 sm:overflow-visible sm:px-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
           role="group"
           aria-label="เลือกหมวดหมู่สินค้า"
@@ -138,6 +142,7 @@ function CollectionView({
         {activeProducts.length === 0 && (
           <div
             data-reveal=""
+            suppressHydrationWarning
             className="flex flex-col items-center px-4 pt-16 text-center sm:pt-24"
             role="status"
           >
@@ -163,7 +168,7 @@ function CollectionView({
           <>
             <div className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
               {visibleProducts.map((product) => (
-                <article key={product.id} data-reveal="">
+                <article key={product.id} data-reveal="" suppressHydrationWarning>
                   <ProductCard
                     stone={product}
                     sizes="(min-width: 1280px) 390px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -175,6 +180,7 @@ function CollectionView({
             {pageCount > 1 && (
               <nav
                 data-reveal=""
+                suppressHydrationWarning
                 className="mt-14 flex items-center justify-center gap-2"
                 aria-label="แบ่งหน้าสินค้า"
               >

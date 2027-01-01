@@ -29,8 +29,7 @@ export default function ProjectGallerySection() {
             ผลงานและแรงบันดาลใจ
           </h2>
           <p className="mt-3 max-w-lg text-sm leading-6 text-ink-muted">
-            ภาพตัวอย่างสินค้าและพื้นที่จัดแสดง
-            ระหว่างเตรียมภาพผลงานจริงจากลูกค้า
+            ไอเดียและตัวอย่างการจัดสวนด้วยหินหลากหลายสไตล์
           </p>
         </div>
 
