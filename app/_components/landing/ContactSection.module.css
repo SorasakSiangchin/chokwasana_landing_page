@@ -1,0 +1,12 @@
+/* The photo eases out of a zoom as ScrollReveal shows the card around it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :global([data-reveal="shown"]) .photo {
+    animation: zoom-out 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    transform: scale(1.12);
+  }
+}

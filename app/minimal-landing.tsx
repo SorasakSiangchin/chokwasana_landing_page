@@ -17,7 +17,8 @@ export default function MinimalLanding() {
 
       <FaqSection />
 
-      <ContactSection />{/* มันคือ Footer */}
+      <ContactSection />
+      
       <ScrollReveal />
     </>
   );

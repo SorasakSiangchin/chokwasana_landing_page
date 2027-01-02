@@ -1,0 +1,20 @@
+/* Smooth open and close. Browsers without ::details-content toggle instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  .item::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .item[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+}
+
+/* Lets the row collapse to zero, so keep padding off this element. */
+.body {
+  min-height: 0;
+  overflow: hidden;
+}
