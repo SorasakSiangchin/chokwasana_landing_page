@@ -31,3 +31,13 @@ Non-obvious facts about this system. Upkeep rules are in `CLAUDE.md`.
 - npm only (`package-lock.json`). A `yarn.lock` makes the deploy build switch to Yarn 4, which fails its immutable install on a lockfile it has to rewrite.
 - Unused legacy, do not copy from: `app/stone-landing.tsx`, `app/_components/landing/StorySection.tsx`, and `products` in `app/site-data.ts`. The first two are exempt from `check:theme` and still use raw hex.
 - `scripts/*.test.mjs` run TypeScript with plain Node, so any module a test imports cannot use runtime `@/` path aliases.
+
+
+ความปลอดภัย: ควรทำทันที
+URL ของ origin มี GitHub token ฝังอยู่ และคำสั่งที่ผมรันแสดง token นั้นออกมาในแชทนี้แล้ว
+
+เข้า GitHub > Settings > Developer settings > Personal access tokens แล้ว revoke token นั้น
+ตั้ง remote ใหม่ด้วย git remote set-url origin https://github.com/SorasakSiangchin/chokwasana_landing_page.git
+ครั้งต่อไปที่ push ให้ login ผ่าน credential manager แทนการใส่ token ใน URL
+
+ให้ผม commit ไฟล์ที่แก้ใน branch dev/arm_kung เลยไหม (ยังไม่ push และไม่รวมไฟล์ใน error_log)?
