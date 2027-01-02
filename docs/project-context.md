@@ -5,7 +5,7 @@ Non-obvious facts about this system. Upkeep rules are in `CLAUDE.md`.
 ## Env (names only; never read `.env*`)
 - `CONTACT_01`, `CONTACT_02` (shop phones), `LINE_OA_URL`, `FACEBOOK_PAGE_URL`: server-only, read in `app/site-data.ts`. Import it from Server Components only; a client component would get empty values.
 - Pages are prerendered, so every value here is fixed at build time: changing one needs a rebuild or redeploy.
-- A missing contact value raises no error: buttons disappear, `ContactButtons` links to `/contact` without `LINE_OA_URL`, and the footer shows the contact name with no number. Check env before treating this as a bug.
+- A missing contact value raises no error: its buttons disappear (footer included), and `ContactButtons` links to `/contact` without `LINE_OA_URL`. Check env before treating this as a bug.
 - `GOOGLE_MAPS_EMBED_URL`: server-only; without it the location section has no map.
 - `NEXT_PUBLIC_SITE_URL`: unset or localhost means an empty sitemap and no JSON-LD or OG images, on purpose (`app/lib/seo.ts`).
 - `CONTACT_TIKTOK_URL`: read but unused; the TikTok entry is commented out.
@@ -23,5 +23,6 @@ Non-obvious facts about this system. Upkeep rules are in `CLAUDE.md`.
 - No dark mode or theme toggle (owner's choice).
 
 ## Traps
+- npm only (`package-lock.json`). A `yarn.lock` makes the deploy build switch to Yarn 4, which fails its immutable install on a lockfile it has to rewrite.
 - Unused legacy, do not copy from: `app/stone-landing.tsx`, `app/_components/landing/StorySection.tsx`, and `products` in `app/site-data.ts`. The first two are exempt from `check:theme` and still use raw hex.
 - `scripts/*.test.mjs` run TypeScript with plain Node, so any module a test imports cannot use runtime `@/` path aliases.

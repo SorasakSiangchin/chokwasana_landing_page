@@ -1,0 +1,24 @@
+/* Scroll-driven motion, no script: ScrollReveal only runs on the landing page.
+   Browsers without view timelines show the footer static and complete. Ranges
+   end inside `entry` because nothing can be scrolled past the page bottom. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    /* Tabbing scrolls a link only just into view, where its block is still faded. */
+    .rise:focus-within {
+      animation: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}

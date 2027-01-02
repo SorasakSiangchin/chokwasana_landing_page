@@ -8,9 +8,12 @@ import {
   collectionSearch,
   readCollectionParams,
 } from "@/app/lib/collection-params";
+import { searchStones } from "@/app/lib/search-stones";
 import {
+  categoryPages,
   stoneCategories,
   stones,
+  type Stone,
   type StoneCategory,
 } from "@/src/data/stones";
 import ProductCard from "../ProductCard";
@@ -19,14 +22,28 @@ const PRODUCTS_PER_PAGE = 6;
 const CATEGORY_OPTIONS: (StoneCategory | null)[] = [null, ...stoneCategories];
 
 // The view lives in the URL, so Back from a product page returns to it.
-function showInUrl(category: StoneCategory | null, page: number) {
+function showInUrl(
+  category: StoneCategory | null,
+  page: number,
+  query = "",
+) {
   const { pathname, hash } = window.location;
   window.history.replaceState(
     null,
     "",
-    `${pathname}${collectionSearch(category, page)}${hash}`,
+    `${pathname}${collectionSearch(category, page, query)}${hash}`,
   );
 }
+
+// categoryPages.description is left out: it names the other stones in the
+// category, so almost everything there would match.
+const searchText = (stone: Stone) =>
+  [
+    stone.name,
+    stone.category,
+    stone.description,
+    categoryPages[stone.category].heading,
+  ].join(" ");
 
 // With a hash such as #collection, Back would jump to that anchor instead of
 // restoring the scroll position, so drop it before leaving the page.
@@ -55,10 +72,12 @@ function CollectionView({
 }: {
   search: { get(name: string): string | null };
 }) {
+  const query = search.get("q")?.trim() ?? "";
+  const matches = searchStones(stones, query, searchText);
   const { category: selectedCategory, page: currentPage } = readCollectionParams(
     search,
     stoneCategories,
-    stones,
+    matches,
     PRODUCTS_PER_PAGE,
   );
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -70,11 +89,11 @@ function CollectionView({
     if (strip && tab) {
       strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
     }
-  }, []);
+  }, [selectedCategory]);
 
   const activeProducts = selectedCategory
-    ? stones.filter((stone) => stone.category === selectedCategory)
-    : stones;
+    ? matches.filter((stone) => stone.category === selectedCategory)
+    : matches;
   const pageCount = Math.ceil(activeProducts.length / PRODUCTS_PER_PAGE);
   const pageStart = (currentPage - 1) * PRODUCTS_PER_PAGE;
   const visibleProducts = activeProducts.slice(
@@ -92,6 +111,12 @@ function CollectionView({
   ) {
     button.scrollIntoView({ inline: "center", block: "nearest" });
     showInUrl(selectedCategory === category ? null : category, 1);
+  }
+
+  function clearSearch() {
+    showInUrl(null, 1);
+    // The button that was pressed goes away, so keep focus in the section.
+    tabsRef.current?.querySelector("button")?.focus({ preventScroll: true });
   }
 
   return (
@@ -139,6 +164,21 @@ function CollectionView({
         </div>
         {/* #endregion */}
 
+        {query && activeProducts.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4">
+            <p role="status" className="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">
+              ผลการค้นหา “{query}” {activeProducts.length} รายการ
+            </p>
+            <button
+              type="button"
+              onClick={clearSearch}
+              className="min-h-11 shrink-0 text-sm font-semibold text-bronze underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-bronze"
+            >
+              ล้างการค้นหา
+            </button>
+          </div>
+        )}
+
         {activeProducts.length === 0 && (
           <div
             data-reveal=""
@@ -147,20 +187,35 @@ function CollectionView({
             role="status"
           >
             <span aria-hidden="true" className="h-px w-16 bg-bronze/70" />
-            <p className="mt-8 font-serif text-2xl leading-relaxed sm:text-3xl">
-              {selectedCategory
-                ? "ยังไม่มีสินค้าในหมวดหมู่นี้"
-                : "ยังไม่มีสินค้าให้แสดง"}
+            <p className="mt-8 max-w-full font-serif text-2xl leading-relaxed [overflow-wrap:anywhere] sm:text-3xl">
+              {query
+                ? `ไม่พบสินค้าที่ตรงกับ “${query}”`
+                : selectedCategory
+                  ? "ยังไม่มีสินค้าในหมวดหมู่นี้"
+                  : "ยังไม่มีสินค้าให้แสดง"}
             </p>
             <p className="mt-3 max-w-sm text-sm leading-7 text-ink-soft">
-              สอบถามรายการหินที่มีตอนนี้ได้จากร้านโดยตรง
+              {query
+                ? "ลองใช้คำสั้นลง หรือสอบถามร้านโดยตรง"
+                : "สอบถามรายการหินที่มีตอนนี้ได้จากร้านโดยตรง"}
             </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-8 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
-            >
-              สอบถามสินค้า
-            </Link>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {query && (
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  className="min-h-12 rounded-full border border-bronze/30 px-8 text-sm font-semibold text-ink transition-colors hover:border-bronze focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+                >
+                  ดูสินค้าทั้งหมด
+                </button>
+              )}
+              <Link
+                href="/contact"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-8 text-sm font-semibold text-white transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+              >
+                สอบถามสินค้า
+              </Link>
+            </div>
           </div>
         )}
 
@@ -186,7 +241,7 @@ function CollectionView({
               >
                 <button
                   type="button"
-                  onClick={() => showInUrl(selectedCategory, currentPage - 1)}
+                  onClick={() => showInUrl(selectedCategory, currentPage - 1, query)}
                   disabled={currentPage === 1}
                   aria-label="หน้าก่อนหน้า"
                   className="flex size-11 items-center justify-center rounded-full border border-bronze/30 text-ink transition hover:border-bronze disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
@@ -197,7 +252,7 @@ function CollectionView({
                   <button
                     key={page}
                     type="button"
-                    onClick={() => showInUrl(selectedCategory, page)}
+                    onClick={() => showInUrl(selectedCategory, page, query)}
                     aria-current={currentPage === page ? "page" : undefined}
                     aria-label={`หน้าที่ ${page}`}
                     className={`h-11 min-w-11 rounded-full border px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze ${
@@ -214,7 +269,7 @@ function CollectionView({
                 </span>
                 <button
                   type="button"
-                  onClick={() => showInUrl(selectedCategory, currentPage + 1)}
+                  onClick={() => showInUrl(selectedCategory, currentPage + 1, query)}
                   disabled={currentPage === pageCount}
                   aria-label="หน้าถัดไป"
                   className="flex size-11 items-center justify-center rounded-full border border-bronze/30 text-ink transition hover:border-bronze disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"

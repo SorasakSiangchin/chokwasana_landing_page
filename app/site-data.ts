@@ -38,6 +38,8 @@ export type ContactMethod = {
   icon: "phone" | "line" | "facebook" | "tiktok" | "email";
   external: boolean;
   value?: string;
+  /** Who answers a phone number. */
+  person?: string;
 };
 
 function isConfigured(value: string) {
@@ -55,6 +57,7 @@ export const contactMethods: ContactMethod[] = [
           icon: "phone" as const,
           external: false,
           value: contact.phone_1.replace(/^\(คุณเจียว\)\s*/, ""),
+          person: "คุณเจียว",
         },
       ]
     : []),
@@ -68,6 +71,7 @@ export const contactMethods: ContactMethod[] = [
           icon: "phone" as const,
           external: false,
           value: contact.phone_2.replace(/^\(คุณอร\)\s*/, ""),
+          person: "คุณอร",
         },
       ]
     : []),

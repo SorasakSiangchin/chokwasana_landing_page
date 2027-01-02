@@ -35,3 +35,11 @@ test("the query string round-trips and stays empty for the default view", () => 
   assert.deepEqual(read(query), { category: "หินฟองน้ำ หรือหินมอส", page: 1 });
   assert.deepEqual(read(collectionSearch("หินกาบ", 2)), { category: "หินกาบ", page: 2 });
 });
+
+test("a search term is kept in the query string next to the page", () => {
+  const params = new URLSearchParams(collectionSearch(null, 2, "สีดำ & ขาว"));
+  assert.equal(params.get("q"), "สีดำ & ขาว");
+  assert.equal(params.get("page"), "2");
+  assert.equal(params.get("category"), null);
+  assert.equal(collectionSearch(null, 1, ""), "");
+});

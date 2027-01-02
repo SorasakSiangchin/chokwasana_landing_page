@@ -4,9 +4,20 @@ import Link from "next/link";
 import type { ComponentProps, MouseEvent } from "react";
 
 /**
- * Smooth-scrolls to a landing section when already on "/". Keeps the query
- * string, which holds the selected product category.
+ * Smooth-scrolls to a section of the current landing page. The query string
+ * holds the product view (search term, category, page) and is kept unless a
+ * new one is given. False when the section is missing.
  */
+export function goToSection(sectionId: string, search = window.location.search) {
+  const section = document.getElementById(sectionId);
+  if (!section) return false;
+
+  window.history.pushState(null, "", `/${search}#${sectionId}`);
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
+  return true;
+}
+
+/** Link click handler: smooth-scrolls to a section when already on "/". */
 export function scrollToSection(
   event: MouseEvent<HTMLAnchorElement>,
   sectionId: string,
@@ -22,12 +33,7 @@ export function scrollToSection(
     return;
   }
 
-  const section = document.getElementById(sectionId);
-  if (!section) return;
-
-  event.preventDefault();
-  window.history.pushState(null, "", `/${window.location.search}#${sectionId}`);
-  section.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (goToSection(sectionId)) event.preventDefault();
 }
 
 type SectionLinkProps = Omit<ComponentProps<typeof Link>, "href" | "onClick"> & {

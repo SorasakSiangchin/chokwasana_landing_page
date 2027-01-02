@@ -20,10 +20,15 @@ export function readCollectionParams<C extends string>(
 }
 
 /** Query string for a view; empty for the default one. */
-export function collectionSearch(category: string | null, page: number): string {
+export function collectionSearch(
+  category: string | null,
+  page: number,
+  query = "",
+): string {
   const params = new URLSearchParams();
+  if (query) params.set("q", query);
   if (category) params.set("category", category);
   if (page > 1) params.set("page", String(page));
-  const query = params.toString();
-  return query ? `?${query}` : "";
+  const search = params.toString();
+  return search ? `?${search}` : "";
 }
