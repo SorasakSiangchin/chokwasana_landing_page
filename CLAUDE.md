@@ -1,35 +1,24 @@
-# Project: ร้านหินโชควาสนา (Ornamental & Garden Stone Landing Page)
+# ร้านหินโชควาสนา: garden stone landing page
 
-## Tech Stack & Constraints
-- Framework: Next.js (App Router), TypeScript — pure setup, zero external UI/animation libraries.
-- Styling: Pure CSS Modules (clean, lightweight, native CSS transitions/scroll-snap).
-- Commands: `npm run dev` | `npm run build` | `npm run lint`
+## Stack
+- Next.js 16 App Router, TypeScript. No UI/animation libraries; icons from `lucide-react` only. Exception: `three` + `@react-three/fiber` for the 404 scene only, lazy-loaded.
+- Tailwind v4. Use the `@theme` tokens in `app/globals.css`, not raw hex colors.
+- Next.js APIs may differ from training data: check `node_modules/next/dist/docs/` before using them.
+- Commands: `npm run dev|build|lint|check:theme`, `npm test`
 
-## UX/UI & Mobile-First Rules
-- Mobile-First (375px–430px primary viewport): thumb-friendly tap targets (min 44px), smooth scrolling, zero horizontal overflow.
-- Minimalist Aesthetic: earthy/natural neutral palette (off-white, warm gray, charcoal) so stone colors and textures stand out.
-- Visual-First Layout: large, crisp stone photos take priority over text.
-- Concise Copy (Thai): each stone card shows only:
-  1. ชื่อหิน (Stone name)
-  2. การใช้งานสั้นๆ (1–2 short tags/lines: เช่น ปูทางเดิน, โรยรอบต้นไม้, ตกแต่งสวนญี่ปุ่น, จัดตู้ปลา)
-  3. ขนาด/สีเบื้องต้น (Brief size or tone, no long paragraphs)
+## UI
+- Mobile-first (375–430px): tap targets ≥44px, no horizontal overflow.
+- Minimal, earthy neutral palette; large stone photos take priority over text.
+- Thai copy. Stone cards show only: name, 1–2 short uses, brief size/tone.
+- Keep on landing: hero + CTA, category filter, stone grid, delivery/location info, non-intrusive sticky LINE/`tel:` CTA on mobile.
 
-## Essential Landing Page Sections
-1. Hero: signature garden showcase photo + brief brand intro ("ร้านหินโชควาสนา") + primary CTA.
-2. Category Filter / Quick Tabs: filter stones by garden use (เช่น หินโรยสวน, หินปูพื้น, หินก้อนใหญ่ตั้งโชว์).
-3. Stone Gallery Grid: 1–2 columns on mobile, fast visual browsing, tap to view stone close-up & usage fit.
-4. Trust & Delivery Info: brief bullets on sourcing/delivery area + store location/map link.
-5. Sticky Mobile CTA: non-intrusive bottom bar or floating button for LINE Official & Tap-to-Call (`tel:`).
+## Code
+- Images: `next/image` with accurate `sizes`, WebP/AVIF; `priority` on the hero only, lazy below the fold.
+- Stone data lives only in `src/data/stones.ts`.
+- Every page needs a Thai title, meta description, and OpenGraph tags (helpers in `app/lib/seo.ts`).
 
-## Performance & Architecture
-- Images: strictly use `next/image` with proper `sizes`, `webp/avif`, lazy loading below the fold, and `priority` only on Hero image (critical for 4G/5G mobile users).
-- Data Separation: keep all stone items in a single static typed file (`src/data/stones.ts`) for easy editing without touching UI components.
-- SEO: include Thai `<title>`, meta description, and OpenGraph tags in `layout.tsx`.
-
-## Token & Output Efficiency
-- Keep responses brief; skip lengthy explanations unless asked.
-- Modify only requested files; do not refactor unrelated code.
-- Ignore `.next/`, `node_modules/`, and `public/images/` when scanning.
-
-## Compaction Rules
-- When compacting context, preserve only: modified file paths, active architectural decisions, and pending tasks. Drop old debug logs and resolved errors.
+## Workflow
+- NEVER read `.env*` files in any environment, directly or via shell, searches, or scripts. No exceptions.
+- Keep replies brief. Modify only what was requested; no unrelated refactors.
+- Skip `.next/`, `node_modules/` (except the Next.js docs), and `public/` when scanning.
+- When compacting, keep only modified file paths, active architectural decisions, and pending tasks.

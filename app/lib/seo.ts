@@ -23,7 +23,7 @@ export const sharedOpenGraph = {
   siteName,
   locale: "th_TH",
   images: siteUrl
-    ? [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "ลานหินร้านโชควาสนา" }]
+    ? [{ url: "/og-logo.jpg", width: 1200, height: 1200, alt: "ป้ายหินร้านโชควาสนา" }]
     : undefined,
 };
 
