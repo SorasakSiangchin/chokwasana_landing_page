@@ -1,0 +1,19 @@
+2027-01-02T15:44:40.747Z	Initializing build environment...
+2027-01-02T15:45:42.880Z	Success: Finished initializing build environment
+2027-01-02T15:45:43.555Z	Cloning repository...
+2027-01-02T15:45:49.102Z	Restoring from dependencies cache
+2027-01-02T15:45:49.104Z	Restoring from build output cache
+2027-01-02T15:45:49.107Z	Detected the following tools from environment: yarn@4.18.1, npm@10.9.2, nodejs@24.22.1
+2027-01-02T15:45:49.181Z	Installing project dependencies: yarn
+2027-01-02T15:45:49.837Z	➤ YN0087: Migrated your project to the latest Yarn version 🚀
+2027-01-02T15:45:49.837Z	
+2027-01-02T15:45:49.839Z	➤ YN0000: · Yarn 4.18.1
+2027-01-02T15:45:49.849Z	➤ YN0000: ┌ Resolution step
+2027-01-02T15:45:56.895Z	➤ YN0085: │ + @react-three/fiber@npm:9.8.2, @tailwindcss/postcss@npm:4.3.5, @types/node@npm:20.19.43, @types/react-dom@npm:19.3.0, @types/react@npm:19.3.4, and 463 more.
+2027-01-02T15:45:56.905Z	➤ YN0000: └ Completed in 7s 56ms
+2027-01-02T15:45:56.906Z	➤ YN0000: ┌ Post-resolution validation
+2027-01-02T15:45:56.907Z	➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
+2027-01-02T15:45:56.926Z	➤ YN0028: │ The lockfile would have been modified by this install, which is explicitly forbidden.
+2027-01-02T15:45:56.926Z	➤ YN0000: └ Completed
+2027-01-02T15:45:56.926Z	➤ YN0000: · Failed with errors in 7s 87ms
+2027-01-02T15:45:57.018Z	Failed: error occurred while installing tools or dependencies
