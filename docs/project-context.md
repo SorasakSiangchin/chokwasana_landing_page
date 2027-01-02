@@ -10,6 +10,11 @@ Non-obvious facts about this system. Upkeep rules are in `CLAUDE.md`.
 - `NEXT_PUBLIC_SITE_URL`: unset or localhost means an empty sitemap and no JSON-LD or OG images, on purpose (`app/lib/seo.ts`).
 - `CONTACT_TIKTOK_URL`: read but unused; the TikTok entry is commented out.
 
+## Deploy (Cloudflare)
+- Build and deploy commands are set in the Cloudflare dashboard, not in the repo. Use `npm`/`npx`, never `yarn`: `npx opennextjs-cloudflare build`, then `npx opennextjs-cloudflare deploy`.
+- Both commands are required: `next build` alone does not create `.open-next/`, and the OpenNext deploy step fills the page cache. Without cache hits every request runs the Next server, which can exceed the Free plan's 10 ms CPU limit (error 1102).
+- `.env*` is not in the clone. Set each env name in the dashboard twice: under Build (prerendered pages read it there) and under runtime "Variables and Secrets" as type Secret (a plain variable is wiped by the next `wrangler deploy`).
+
 ## URLs and SEO
 - Renaming a stone `id` or a category `slug` (`src/data/stones.ts`) needs a permanent redirect in `next.config.ts`, so shared links and search results keep working.
 - `shop.address` in `app/site-data.ts` is deliberately `undefined`, which keeps the shop JSON-LD off. Fill it only with the owner's exact Google Business Profile address.
