@@ -1,3 +1,5 @@
+Read `CLAUDE.md` first: its rules apply to every AI agent. Project facts are in `docs/project-context.md`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
