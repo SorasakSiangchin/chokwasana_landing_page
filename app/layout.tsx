@@ -21,7 +21,7 @@ const notoSansThai = Noto_Sans_Thai({
 
 const title = "หินจัดสวน หินประดับ กาญจนบุรี | โชควาสนา";
 const description =
-  "ร้านโชควาสนา กาญจนบุรี จำหน่ายหินประดับและหินจัดสวน หินกาบ หินกรวด หินน้ำตก หินฟอร์ม โต๊ะหิน จัดส่งทั่วประเทศ";
+  "ร้านโชควาสนา กาญจนบุรี จำหน่ายหินประดับและหินจัดสวน หินกาบ หินกรวด หินน้ำตก หินโชว์ โต๊ะหิน จัดส่งทั่วประเทศ";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
